@@ -315,6 +315,7 @@ export function explorador({ lenis, reduzido }) {
         maquete = m.criaMaquete({ palco, canvas: canvas3d, movel });
         maquete.aoDesenhar((ps) => planta.moveAncoras(ps));
         maquete.ligaArrasto(raiz.querySelector('.planta__vista'), () => estado === 'planta' && !ocupado);
+        raiz.querySelector('.planta__orbita-reset')?.addEventListener('click', () => maquete.resetarVista());
         return maquete;
       })
       .catch(() => null));
