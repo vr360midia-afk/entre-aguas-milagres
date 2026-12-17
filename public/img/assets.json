@@ -1,0 +1,47 @@
+{
+ "fotos": {
+  "tipo": {
+   "living": "foto",
+   "cozinha": "foto",
+   "suite_master": "foto",
+   "banho_master": "foto",
+   "home_office": "foto",
+   "varanda": "foto",
+   "piscina": "foto",
+   "suite": "foto"
+  },
+  "cobertura": {
+   "living": "foto",
+   "terraco": "foto",
+   "cozinha": "foto",
+   "suite_master": "foto",
+   "banho_master": "foto",
+   "piscina": "foto",
+   "suite": "foto",
+   "varanda": "foto"
+  },
+  "rooftop_lake": {
+   "estar": "foto",
+   "lounge": "foto",
+   "piscina": "foto",
+   "vista": "foto"
+  }
+ },
+ "lazer": {
+  "lobby": true,
+  "terraco": true,
+  "casa-conjunto": true,
+  "casa-fachada": true,
+  "casa-praia": true,
+  "casa-varanda": true,
+  "lagoa-deck": true,
+  "lagoa-lounge1": true,
+  "lagoa-lounge3": true,
+  "lagoa-orla": true,
+  "bh-rooftop": true,
+  "bh-sala": true,
+  "bl-rooftop": true,
+  "bl-varanda": true,
+  "restaurante": true
+ }
+}

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Entre Águas Milagres · Praia do Patacho, Alagoas</title>
+    <meta name="description" content="Entre Águas Milagres: casas pé na areia de 204 m² a 367 m² com até 5 suítes, 6 lagoas de água doce cristalina e Beach Club de frente para o mar na Praia do Patacho, Rota Ecológica dos Milagres, AL." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="fetch" href="img/hero/andares.json" crossorigin />
+  </head>
+  <body>
+    <div class="abertura" aria-hidden="true">
+      <p class="abertura__marca">Entre Águas</p>
+      <span class="abertura__linha"><i></i></span>
+    </div>
+
+    <header class="nav">
+      <a class="nav__pilula nav__pilula--marca vidro" href="#explorador" aria-label="Entre Águas Milagres, início">
+        <span class="logo">Entre Águas</span>
+        <span class="nav__local">Praia do Patacho · Alagoas</span>
+      </a>
+      <div class="nav__pilula nav__pilula--links vidro">
+        <nav class="nav__links" aria-label="Seções">
+          <a href="#sobre">Empreendimento</a>
+          <a href="#apartamento">Beach Lake</a>
+          <a href="#cobertura">Beach House</a>
+        </nav>
+        <a class="botao botao--creme nav__cta" href="#contato">Agendar visita</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1 · Explorador: fachada → planta → galeria, no mesmo palco -->
+      <section class="explorador" id="explorador" data-estado="fachada" aria-label="Explorador do prédio">
+        <div class="palco">
+          <div class="fachada">
+            <div class="fachada__cena">
+              <img class="fachada__base" alt="Conjunto de quatro casas pé na areia do Entre Águas Milagres na hora azul, iluminadas à beira da lagoa cristalina cercadas por coqueiros" draggable="false" />
+              <div class="fachada__andares"></div>
+            </div>
+            <!-- o zoom do clique no andar é pintado aqui, com a placa da torre em alta (zoom.js) -->
+            <canvas class="fachada__zoom" aria-hidden="true"></canvas>
+            <div class="fachada__veu" aria-hidden="true"></div>
+            <svg class="fio" aria-hidden="true"><path class="fio__linha" /><circle class="fio__ponto" r="3" /></svg>
+            <div class="card-andar" aria-live="polite">
+              <div class="card-andar__topo">
+                <span class="rotulo">Residência</span>
+                <span class="selo"><i></i><b></b></span>
+              </div>
+              <p class="card-andar__num"></p>
+              <p class="card-andar__tipo"></p>
+              <p class="card-andar__preco"></p>
+              <button class="card-andar__ver" type="button">Ver planta <span aria-hidden="true">→</span></button>
+              <p class="card-andar__dica">Clique para ver a planta</p>
+            </div>
+            <div class="fachada__texto">
+              <p class="rotulo">Lançamento · Praia do Patacho · Rota dos Milagres, AL</p>
+              <h1>Casas pé na areia <em>entre lagoas</em> e o mar.</h1>
+            </div>
+            <p class="fachada__dica"><i></i><span class="so-mouse">Passe o mouse em uma casa</span><span class="so-toque">Toque em uma casa</span></p>
+            <p class="fachada__pe">Praia do Patacho, AL <span aria-hidden="true">·</span> Role para o lançamento <span aria-hidden="true">↓</span></p>
+            <div class="fachada__numeros" aria-hidden="true"></div>
+            <ol class="fachada__lista" aria-label="Andares"></ol>
+          </div>
+
+          <video class="clipe" muted playsinline preload="none" aria-hidden="true"></video>
+
+          <div class="planta" aria-hidden="true">
+            <canvas class="planta__maquete" aria-hidden="true"></canvas>
+            <div class="planta__vista">
+              <div class="planta__zoom">
+                <div class="planta__cena">
+                  <img class="planta__corte" alt="" draggable="false" />
+                  <div class="planta__pontos"></div>
+                </div>
+              </div>
+            </div>
+            <aside class="planta__card" data-lenis-prevent>
+              <p class="rotulo planta__andar"></p>
+              <h2 class="planta__nome" tabindex="-1"></h2>
+              <dl class="planta__numeros"></dl>
+              <p class="planta__preco"></p>
+              <p class="planta__texto"></p>
+              <ul class="planta__comodos"></ul>
+              <div class="planta__acoes">
+                <button class="botao botao--creme" type="button" data-acao="fotos">Ver fotos</button>
+                <button class="botao botao--fio" type="button" data-acao="fachada">Voltar à fachada</button>
+              </div>
+            </aside>
+          </div>
+
+          <div class="galeria" aria-hidden="true">
+            <div class="galeria__fotos">
+              <img class="galeria__foto" alt="" draggable="false" />
+              <img class="galeria__foto" alt="" draggable="false" />
+            </div>
+            <div class="galeria__veu" aria-hidden="true"></div>
+            <div class="galeria__legenda">
+              <p class="rotulo galeria__onde"></p>
+              <h2 class="galeria__nome"></h2>
+              <button class="botao botao--escuro galeria__voltar" type="button"><span aria-hidden="true">←</span> Voltar à planta</button>
+            </div>
+            <div class="galeria__abas" role="tablist" aria-label="Cômodos"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · O empreendimento: a frase -->
+      <section class="sobre" id="sobre">
+        <p class="selo-secao" data-revela="y:20,dur:0.6">O empreendimento</p>
+        <h2 data-revela="y:40,dur:0.8,atraso:0.1">
+          Casas pé na areia na Praia do Patacho, com <em>praias particulares de água doce</em> e <em>Beach Club frente mar.</em>
+        </h2>
+      </section>
+
+      <!-- 3 · A arquitetura em destaque -->
+      <section class="destaque" id="predio">
+        <figure class="destaque__quadro" data-revela="y:60,dur:0.9">
+          <img src="img/predio/fachada-1920.webp" srcset="img/predio/fachada-960.webp 960w, img/predio/fachada-1920.webp 1920w" sizes="(max-width: 1240px) 100vw, 1160px" alt="Casa pé na areia do Entre Águas Milagres ao entardecer, refletida na lagoa cristalina cercada por coqueiros" width="1920" height="1080" loading="lazy" />
+          <figcaption class="destaque__pe">
+            <div class="vidro destaque__nota">
+              <p class="selo-secao">A arquitetura</p>
+              <p>Arquitetura de Marcelo Franco, paisagismo de Benedito Abbud, interiores de Milena Holanda e assinatura de Martha Medeiros. Residências em pedra, madeira e vidro abertas para a areia clara das seis lagoas balneáveis.</p>
+            </div>
+            <a class="botao botao--vidro" href="#apartamento">Conhecer as casas</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 4 · Beach Lake -->
+      <section class="residencia" id="apartamento">
+        <header class="residencia__topo">
+          <h2 data-revela="y:40,dur:0.8">Beach <em>Lake</em></h2>
+          <p class="selo-secao" data-revela="y:20,dur:0.6,atraso:0.1">A partir de 204 m² · até 4 suítes · 2 vagas</p>
+        </header>
+        <div class="residencia__grade">
+          <figure class="residencia__foto" data-revela="x:-40,dur:0.8,atraso:0.1">
+            <img src="img/lazer/casa-varanda-1672.webp" srcset="img/lazer/casa-varanda-960.webp 960w, img/lazer/casa-varanda-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Varanda gourmet coberta por pérgola de madeira e piscina privativa da Beach Lake ao pôr do sol frente à lagoa" width="1672" height="941" loading="lazy" />
+          </figure>
+          <div class="residencia__texto" data-revela="x:40,dur:0.8,atraso:0.2">
+            <div>
+              <p class="selo-secao">A planta</p>
+              <p>A partir de 204 m² (ou 261 m² com varanda, piscina privativa e rooftop opcional de 56 m²). Térreo com estar, jantar e cozinha integrados à varanda gourmet e uma suíte; no 1º pavimento, mais três suítes — incluindo master com banheira e varanda conjugada.</p>
+            </div>
+            <hr />
+            <div>
+              <p class="selo-secao">Rooftop e serviços</p>
+              <p>Opção de rooftop de 56 m² com piscina elevada, estar íntimo, espaço gourmet e lavabo. Condomínio com concierge, enxoval, mobiliário opcional e gestão completa de locação por temporada (short stay).</p>
+            </div>
+            <dl class="residencia__nums">
+              <div><dd>204–261 m²</dd><dt>área privativa</dt></div>
+              <div><dd>Até 4</dd><dt>suítes</dt></div>
+              <div><dd>2</dd><dt>vagas</dt></div>
+            </dl>
+            <div class="residencia__pe">
+              <button class="botao botao--musgo" type="button" data-explorar="1">Ver planta</button>
+              <span>A partir de <b>R$ 3.095.000</b></span>
+            </div>
+          </div>
+        </div>
+        <ul class="residencia__ambientes">
+          <li data-revela="y:50,dur:0.8">
+            <figure><img src="img/lazer/bl-varanda-960.webp" alt="Varanda gourmet e piscina privativa da Beach Lake integrada ao living" width="960" height="540" loading="lazy" /></figure>
+            <p>Varanda e piscina</p>
+          </li>
+          <li data-revela="y:50,dur:0.8,atraso:0.15">
+            <figure><img src="img/lazer/bl-rooftop-960.webp" alt="Rooftop opcional de 56 m² da Beach Lake com piscina elevada e vista para o mar" width="960" height="540" loading="lazy" /></figure>
+            <p>Rooftop opcional (56 m²)</p>
+          </li>
+          <li data-revela="y:50,dur:0.8,atraso:0.3">
+            <figure><img src="img/lazer/lagoa-orla-960.webp" alt="Casas frente à faixa de areia clara e lagoa cristalina de água doce" width="960" height="540" loading="lazy" /></figure>
+            <p>Praia particular</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 5 · Beach House -->
+      <section class="residencia residencia--invertida" id="cobertura">
+        <header class="residencia__topo">
+          <h2 data-revela="y:40,dur:0.8">Beach <em>House</em></h2>
+          <p class="selo-secao" data-revela="y:20,dur:0.6,atraso:0.1">A partir de 304 m² · até 5 suítes · 3 vagas</p>
+        </header>
+        <div class="residencia__grade">
+          <figure class="residencia__foto" data-revela="x:40,dur:0.8,atraso:0.1">
+            <img src="img/lazer/casa-fachada-1672.webp" srcset="img/lazer/casa-fachada-960.webp 960w, img/lazer/casa-fachada-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Fachada da Beach House com pérgola de madeira, pórtico de pedra natural e piscina privativa" width="1672" height="941" loading="lazy" />
+          </figure>
+          <div class="residencia__texto" data-revela="x:-40,dur:0.8,atraso:0.2">
+            <div>
+              <p class="selo-secao">A residência</p>
+              <p>A partir de 304 m², chegando a 367 m² com o rooftop opcional de 63 m². Até 5 suítes — com duas suítes no térreo ou opção de sala ampliada —, piscina privativa à beira da lagoa e três vagas de estacionamento.</p>
+            </div>
+            <hr />
+            <div>
+              <p class="selo-secao">Rooftop de 63 m²</p>
+              <p>Cobertura opcional com piscina elevada de borda em vidro, espaço gourmet completo, estar descoberto e lavabo, voltada para o coqueiral e o mar da Praia do Patacho.</p>
+            </div>
+            <dl class="residencia__nums">
+              <div><dd>304–367 m²</dd><dt>com rooftop de 63 m²</dt></div>
+              <div><dd>Até 5</dd><dt>suítes</dt></div>
+              <div><dd>3</dd><dt>vagas</dt></div>
+            </dl>
+            <div class="residencia__pe">
+              <button class="botao botao--musgo" type="button" data-explorar="3">Ver planta</button>
+              <span><b>Sob consulta</b></span>
+            </div>
+          </div>
+        </div>
+        <ul class="residencia__ambientes">
+          <li data-revela="y:50,dur:0.8">
+            <figure><img src="img/cobertura/living-960.webp" alt="Sala ampliada da Beach House integrada à cozinha e aberta para a praia particular" width="960" height="540" loading="lazy" /></figure>
+            <p>Sala ampliada</p>
+          </li>
+          <li data-revela="y:50,dur:0.8,atraso:0.15">
+            <figure><img src="img/lazer/bh-rooftop-960.webp" alt="Rooftop opcional de 63 m² da Beach House ao pôr do sol com piscina elevada e vista mar" width="960" height="540" loading="lazy" /></figure>
+            <p>Rooftop opcional (63 m²)</p>
+          </li>
+          <li data-revela="y:50,dur:0.8,atraso:0.3">
+            <figure><img src="img/lazer/casa-praia-960.webp" alt="Piscina privativa integrada à faixa de areia clara da Praia Particular" width="960" height="540" loading="lazy" /></figure>
+            <p>Piscina e areia particular</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6 · Áreas comuns -->
+      <section class="lazer" id="lazer">
+        <header class="lazer__topo" data-revela="y:30,dur:0.7">
+          <h2>Para quem mora</h2>
+          <p class="selo-secao">6 lagoas, Beach Club e estrutura resort</p>
+        </header>
+        <div class="lazer__grade">
+          <article class="vidro lazer__card" data-revela="y:50,dur:0.8">
+            <figure><img src="img/lazer/restaurante-960.webp" srcset="img/lazer/restaurante-960.webp 960w, img/lazer/restaurante-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Varanda do restaurante e lounge do Entre Águas Milagres em madeira, pedra e vidro cercada por coqueiros" width="960" height="540" loading="lazy" /></figure>
+            <div>
+              <p class="selo-secao">Entre as lagoas</p>
+              <h3>Lagoas, restaurante e wellness</h3>
+              <p>Seis lagoas balneáveis (+17 mil m² de água doce cristalina, tecnologia Praia Tech by Aqualar), restaurante, café, miniempório, academia, spa com sauna e hidromassagem, beach tennis, quadra de tênis, sala kids, teen e ecotrilha.</p>
+            </div>
+          </article>
+          <article class="vidro lazer__card" data-revela="y:50,dur:0.8,atraso:0.15">
+            <figure><img src="img/lazer/terraco-960.webp" srcset="img/lazer/terraco-960.webp 960w, img/lazer/terraco-1672.webp 1672w" sizes="(max-width: 860px) 100vw, 50vw" alt="Beach Club frente mar na Praia do Patacho com piscina, deck de madeira e coqueiros ao entardecer" width="960" height="540" loading="lazy" /></figure>
+            <div>
+              <p class="selo-secao">Frente para o mar</p>
+              <h3>Beach Club com mais de 5 mil m²</h3>
+              <p>Estrutura exclusiva de frente para a Praia do Patacho (única praia de Alagoas com selo Bandeira Azul), Espaço Wedding, serviços de praia, concierge, gestão short stay e parcerias com Tatuamunha Golf e Heliponto.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7 · Informações do empreendimento -->
+      <section class="ficha" id="ficha">
+        <h2 data-revela="y:40,dur:0.8">O empreendimento <em>em números</em></h2>
+        <ul class="ficha__numeros">
+          <li data-revela="y:20,dur:0.6"><b>204–367 m²</b><span>Beach Lake e Beach House</span></li>
+          <li data-revela="y:20,dur:0.6,atraso:0.08"><b>+17 mil m²</b><span>de água doce (6 lagoas)</span></li>
+          <li data-revela="y:20,dur:0.6,atraso:0.16"><b>+5 mil m²</b><span>de Beach Club frente mar</span></li>
+          <li data-revela="y:20,dur:0.6,atraso:0.24"><b>1,3 km</b><span>de orla de Praia Particular</span></li>
+        </ul>
+        <dl class="ficha__lista" data-revela="y:30,dur:0.7">
+          <div><dt>Localização</dt><dd>Praia do Patacho (Bandeira Azul) · Porto de Pedras, AL · ~25 km do futuro Aeroporto Costa dos Corais</dd></div>
+          <div><dt>Incorporação</dt><dd>Adamo Incorporadora (idealização Pedro Cunha)</dd></div>
+          <div><dt>Assinatura</dt><dd>Martha Medeiros</dd></div>
+          <div><dt>Arquitetura</dt><dd>Marcelo Franco</dd></div>
+          <div><dt>Paisagismo</dt><dd>Benedito Abbud</dd></div>
+          <div><dt>Interiores</dt><dd>Milena Holanda</dd></div>
+          <div><dt>Tipologias</dt><dd>Beach Lake (204–261 m², até 4 suítes, 2 vagas) · Beach House (304–367 m², até 5 suítes, 3 vagas)</dd></div>
+          <div><dt>Lazer e serviços</dt><dd>6 lagoas balneáveis (Praia Tech by Aqualar), Beach Club frente mar, concierge e gestão short stay</dd></div>
+        </dl>
+      </section>
+
+      <!-- 8 · Contato -->
+      <section class="contato" id="contato">
+        <div class="contato__texto">
+          <p class="selo-secao" data-revela="y:20,dur:0.6">Visita</p>
+          <h2 data-revela="y:40,dur:0.8">Agende uma <em>visita</em> ao stand.</h2>
+          <p data-revela="y:30,dur:0.7,atraso:0.1">Stand de Vendas na AL 101 Norte — Praia do Marceneiro, Passo de Camaragibe/AL (CEP 57930-000), com receptivo na Praia do Patacho. Escritório Adamo em Maceió.</p>
+          <p class="contato__tel" data-revela="y:30,dur:0.7,atraso:0.15"><a href="tel:+558230210545">(82) 3021-0545</a></p>
+        </div>
+        <form class="form" novalidate data-revela="y:40,dur:0.8,atraso:0.1">
+          <label><span>Nome</span><input name="nome" autocomplete="name" required /></label>
+          <label><span>Telefone</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+          <label><span>E-mail</span><input name="email" type="email" autocomplete="email" required /></label>
+          <fieldset>
+            <legend>Tipologia</legend>
+            <label class="form__opcao"><input type="radio" name="tipologia" value="beach_lake" checked /><span>Beach Lake · 204–261 m²</span></label>
+            <label class="form__opcao"><input type="radio" name="tipologia" value="beach_house" /><span>Beach House · 304–367 m²</span></label>
+          </fieldset>
+          <button class="botao botao--musgo form__enviar" type="submit">Solicitar atendimento</button>
+          <p class="form__aviso" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="rodape__topo">
+        <div class="rodape__marca">
+          <a class="logo logo--musgo" href="#explorador" aria-label="Entre Águas Milagres, início">Entre Águas</a>
+          <p>Casas pé na areia na Praia do Patacho, Rota Ecológica dos Milagres, Alagoas. Incorporação Adamo.</p>
+        </div>
+        <nav class="rodape__colunas" aria-label="Rodapé">
+          <div>
+            <p class="selo-secao">Residências</p>
+            <a href="#apartamento">Beach Lake</a>
+            <a href="#cobertura">Beach House</a>
+            <a href="#explorador">Explorador</a>
+          </div>
+          <div>
+            <p class="selo-secao">Empreendimento</p>
+            <a href="#predio">A arquitetura</a>
+            <a href="#lazer">Beach Club e lazer</a>
+            <a href="#ficha">Ficha técnica</a>
+          </div>
+          <div>
+            <p class="selo-secao">Contato</p>
+            <a href="#contato">Agendar visita</a>
+            <a href="tel:+558230210545">(82) 3021-0545</a>
+            <a href="https://wa.me/558288238188" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </nav>
+      </div>
+      <div class="rodape__pe">
+        <p>© 2026 Entre Águas Milagres · Adamo Incorporadora · CNPJ 48.684.642/0001-83</p>
+        <p>Imagens meramente ilustrativas. Consulte o memorial de incorporação e as condições comerciais junto à Adamo Incorporadora (CNPJ 48.684.642/0001-83). Preços e disponibilidade sujeitos a alteração.</p>
+      </div>
+      <p class="rodape__nome" aria-hidden="true">Entre Águas</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
