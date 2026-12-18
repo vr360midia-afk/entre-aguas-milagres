@@ -30,31 +30,39 @@
   padding: 0 9px 0 26px;
 }
 
+.logo--nav {
+  position: relative;
+  height: 30px;
+}
+
+.logo--nav .logo__img {
+  height: 30px;
+  width: auto;
+  transition: opacity 0.4s var(--ease);
+}
+
+.logo--nav .logo__img--escura {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
 /* nas seções brancas, o mesmo vidro em versão clara */
 .nav--clara .nav__pilula {
-  --vidro-fundo: rgba(255, 255, 255, 0.72);
+  --vidro-fundo: rgba(255, 255, 255, 0.78);
   --vidro-fio: rgba(18, 21, 15, 0.16);
   color: var(--tinta);
 }
 
-.nav--clara .logo {
-  color: var(--musgo);
+.nav--clara .logo--nav .logo__img--clara {
+  opacity: 0;
+}
+
+.nav--clara .logo--nav .logo__img--escura {
+  opacity: 1;
 }
 
 .nav--clara .nav__local {
-  border-left-color: var(--tinta-12);
-}
-
-.nav--clara .nav__cta {
-  background: var(--musgo);
-  color: var(--branco);
-}
-
-.nav--clara .nav__cta:hover {
-  background: var(--musgo-escuro);
-}
-
-.nav__local {
   border-left-color: var(--tinta-12);
 }
 
@@ -122,8 +130,9 @@
     padding: 0 6px;
   }
 
-  .logo {
-    font-size: 25px;
+  .logo--nav,
+  .logo--nav .logo__img {
+    height: 24px;
   }
 
   .nav__local {

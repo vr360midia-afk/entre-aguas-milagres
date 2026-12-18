@@ -90,10 +90,19 @@ em {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--ff-titulo);
   font-size: 30px;
   line-height: 1;
   letter-spacing: -0.01em;
+}
+
+.logo__img {
+  display: block;
+  height: 30px;
+  width: auto;
+  object-fit: contain;
 }
 
 .logo--musgo {

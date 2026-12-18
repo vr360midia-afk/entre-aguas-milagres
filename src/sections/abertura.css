@@ -10,11 +10,10 @@
   pointer-events: none;
 }
 
-.abertura__marca {
-  font-family: var(--ff-titulo);
-  font-size: 42px;
-  line-height: 1;
-  color: var(--creme);
+.abertura__logo {
+  height: clamp(44px, 6vw, 64px);
+  width: auto;
+  object-fit: contain;
 }
 
 .abertura__linha {

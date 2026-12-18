@@ -20,8 +20,9 @@
   max-width: 340px;
 }
 
-.rodape__marca .logo {
-  font-size: 40px;
+.rodape__marca .logo__img {
+  height: 46px;
+  width: auto;
 }
 
 .rodape__marca p {
@@ -53,19 +54,19 @@
   color: var(--musgo);
 }
 
-/* a marca vai de ponta a ponta e o fim da página corta a parte de baixo das letras */
+/* a marca oficial em grande escala no fim da página */
 .rodape__nome {
-  max-width: none;
-  height: 0.6em;
-  margin: clamp(32px, 4vw, 56px) calc(var(--lado) * -1) 0;
-  font-family: var(--ff-titulo);
-  font-size: 24vw;
-  line-height: 0.86;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  text-align: center;
-  color: var(--musgo);
+  max-width: var(--largura);
+  margin: clamp(40px, 5vw, 72px) auto clamp(28px, 4vw, 48px);
+  display: flex;
+  justify-content: center;
   user-select: none;
+}
+
+.rodape__nome img {
+  width: min(86vw, 780px);
+  height: auto;
+  opacity: 0.14;
 }
 
 .rodape__pe {
