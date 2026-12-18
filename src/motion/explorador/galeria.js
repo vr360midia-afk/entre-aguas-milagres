@@ -1,6 +1,6 @@
 // Galeria: foto do cômodo em tela cheia, duas <img> que se alternam para o dissolve, legenda e abas.
 import { gsap } from 'gsap';
-import { ANDARES, PREDIO, TIPOLOGIAS } from '../../data/unidades.js';
+import { ANDARES, casaDaTipologia, nivelInicialDaTipologia, PAVIMENTOS, PREDIO, TIPOLOGIAS } from '../../data/unidades.js';
 
 // onde fica o assunto de cada foto (object-position), para o corte em telas mais estreitas que 16:9 não perder o essencial
 // (em tela em pé a foto aparece inteira e isto não tem efeito)
@@ -19,26 +19,35 @@ export function criaGaleria(raiz, { reduzido }) {
   let atual = 0; // índice da <img> visível
   let tipologia = 'tipo';
   let andar = PREDIO.exemplo;
+  let listaAtual = TIPOLOGIAS.tipo.comodos;
   let comodo = null;
   let ocupado = false;
 
   // as fotos saem do otimiza.mjs em 1672 e 960 de largura (o tamanho das fontes; nunca ampliadas)
   const largura = () => (palco.clientWidth * Math.min(devicePixelRatio || 1, 2) > 1000 ? 1672 : 960);
-  const src = (tip, c) => `img/${tip}/${c}-${largura()}.webp`;
-  const rotulo = (c) => TIPOLOGIAS[tipologia].comodos.find(([id]) => id === c)?.[1] ?? c;
+  const itemDe = (c) => listaAtual.find(([id]) => id === c);
+  const src = (tip, c) => {
+    const it = itemDe(c);
+    const base = it?.[2] ?? `img/${tip}/${c}`;
+    return `${base}-${largura()}.webp`;
+  };
+  const rotulo = (c) => itemDe(c)?.[1] ?? c;
 
   function precarrega(tip) {
-    for (const [c] of TIPOLOGIAS[tip].comodos) {
+    for (const [c] of listaAtual) {
       const i = new Image();
       i.src = src(tip, c);
     }
   }
 
-  function monta(tip, novoAndar) {
+  function monta(tip, novoAndar, nivel) {
     tipologia = tip;
     andar = novoAndar;
+    const casa = casaDaTipologia(tip);
+    const nv = nivel ?? nivelInicialDaTipologia(tip);
+    listaAtual = PAVIMENTOS[casa]?.[nv] ?? TIPOLOGIAS[tip].comodos;
     abas.innerHTML = '';
-    for (const [id, n] of TIPOLOGIAS[tip].comodos) {
+    for (const [id, n] of listaAtual) {
       const b = document.createElement('button');
       b.type = 'button';
       b.role = 'tab';
@@ -46,8 +55,9 @@ export function criaGaleria(raiz, { reduzido }) {
       b.textContent = n;
       abas.append(b);
     }
+    const nvNome = { terreo: 'Térreo', pav1: '1º Pavimento', rooftop: 'Rooftop', todos: '3 Pavimentos' }[nv] ?? '';
     onde.textContent = PREDIO.modo === 'horizontal'
-      ? `${ANDARES[andar]?.etiqueta ?? `Casa ${String(andar).padStart(2, '0')}`} · ${TIPOLOGIAS[tip].nome}`
+      ? `${ANDARES[andar]?.etiqueta ?? `Casa ${String(andar).padStart(2, '0')}`}${nvNome ? ` · ${nvNome}` : ''}`
       : `Andar ${andar} · ${TIPOLOGIAS[tip].nome}`;
   }
 
@@ -104,7 +114,7 @@ export function criaGaleria(raiz, { reduzido }) {
   // setas do teclado trocam de cômodo enquanto a galeria está aberta
   addEventListener('keydown', (e) => {
     if (raiz.dataset.estado !== 'galeria' || !comodo) return;
-    const ids = TIPOLOGIAS[tipologia].comodos.map(([id]) => id);
+    const ids = listaAtual.map(([id]) => id);
     const i = ids.indexOf(comodo);
     if (e.key === 'ArrowRight') troca(ids[(i + 1) % ids.length]);
     if (e.key === 'ArrowLeft') troca(ids[(i - 1 + ids.length) % ids.length]);

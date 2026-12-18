@@ -420,6 +420,22 @@
   gap: 3px;
 }
 
+.planta__niveis--card {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+  padding: 4px;
+  background: rgba(241, 236, 227, 0.05);
+  border: 1px solid var(--fio);
+  border-radius: 999px;
+}
+
+.planta__niveis--card button {
+  padding: 7px 6px;
+  text-align: center;
+}
+
 .planta__niveis button,
 .planta__orbita-reset {
   padding: 6px 11px;
@@ -1076,6 +1092,11 @@
     padding: 5px 6px 5px 12px;
     font-size: 9px;
     gap: 8px;
+  }
+
+  .planta__orbita .planta__niveis,
+  .planta__orbita .planta__orbita-sep {
+    display: none;
   }
 
   .planta__card {

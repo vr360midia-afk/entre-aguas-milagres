@@ -409,7 +409,10 @@ export function explorador({ lenis, reduzido }) {
   // ---------- planta ----------
   planta.card.addEventListener('click', (e) => {
     const acao = e.target.closest('[data-acao]')?.dataset.acao;
-    if (acao === 'fotos') irGaleria('living'); // a galeria abre sempre pelo living
+    if (acao === 'fotos') {
+      const primeiro = planta.card.querySelector('.planta__comodos button')?.dataset.comodo ?? 'living';
+      irGaleria(primeiro);
+    }
     if (acao === 'fachada') voltarFachada();
   });
   raiz.querySelector('.galeria__voltar').addEventListener('click', () => voltarPlanta());
@@ -446,7 +449,11 @@ export function explorador({ lenis, reduzido }) {
     const preenchida = planta.preenche(andar);
     if (reduzido) await preenchida;
     const tipo = ANDARES[andar].tipologia;
-    new Image().src = `img/${tipo}/${TIPOLOGIAS[tipo].comodos[0][0]}-${W() * Math.min(devicePixelRatio || 1, 2) > 1000 ? 1672 : 960}.webp`;
+    const primeiroComodo = TIPOLOGIAS[tipo].comodos[0];
+    if (primeiroComodo) {
+      const baseFoto = primeiroComodo[2] ?? `img/${tipo}/${primeiroComodo[0]}`;
+      new Image().src = `${baseFoto}-${W() * Math.min(devicePixelRatio || 1, 2) > 1000 ? 1672 : 960}.webp`;
+    }
     if (reduzido) await fadeIda();
     else {
       let foi = false;
@@ -581,8 +588,11 @@ export function explorador({ lenis, reduzido }) {
   botoesNivel.forEach((b) =>
     b.addEventListener('click', async () => {
       if (!modo3d || !maquete || ocupado) return;
-      marcaNivel(b.dataset.nivel);
-      await maquete.mudarNivel(b.dataset.nivel);
+      const nv = b.dataset.nivel;
+      marcaNivel(nv);
+      planta.montaComodos(nv);
+      await maquete.mudarNivel(nv, { ...planta.t });
+      maquete.ajusta();
     }),
   );
 
@@ -758,7 +768,7 @@ export function explorador({ lenis, reduzido }) {
     if (ocupado || estado !== 'planta') return;
     if (!modo3d) resetaImg3d(false);
     ocupado = true;
-    galeria.monta(planta.tipologia, planta.andar);
+    galeria.monta(planta.tipologia, planta.andar, planta.nivel);
     await galeria.abre(comodo);
     const foto = galeria.fotoAtual();
     gsap.set(galeria.camada, { autoAlpha: 0 });

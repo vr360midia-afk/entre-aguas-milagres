@@ -1,7 +1,7 @@
 // Planta: o corte da tipologia enquadrado à esquerda (ou em cima, no celular), os pontos dos cômodos (hotspots.json,
 // em fração da imagem: projetados do Blender ou marcados no `npm run marcador`) e o card com os dados da unidade,
 // ou com a lista das unidades do andar quando a tipologia tem várias por andar.
-import { ANDARES, PREDIO, STATUS, TIPOLOGIAS } from '../../data/unidades.js';
+import { ANDARES, casaDaTipologia, nivelInicialDaTipologia, PAVIMENTOS, PREDIO, STATUS, TIPOLOGIAS } from '../../data/unidades.js';
 import { aplica, encaixa } from './enquadra.js';
 
 // tamanho lógico do corte (o bloco da cena): os pontos e o FOCO são frações dele. A imagem pode ter mais pixels
@@ -35,6 +35,7 @@ export function criaPlanta(raiz, { movel, onComodo }) {
   let t = { x: 0, y: 0, s: 1 };
   let tipologia = 'tipo';
   let andar = PREDIO.exemplo;
+  let nivel = 'terreo';
   // a largura do corte em pixels do aparelho decide a versão: acima de ~1600, a de 2880
   const largura = () => (CORTE[0] * t.s * Math.min(devicePixelRatio || 1, 3) > 1600 ? 2880 : 1440);
 
@@ -54,6 +55,30 @@ export function criaPlanta(raiz, { movel, onComodo }) {
     t = encaixa(CORTE[0], CORTE[1], area(), FOCO[tipologia], movel() ? 0.6 : 1.2);
     aplica(cena, t);
     cena.style.setProperty('--inv', 1 / t.s);
+  }
+
+  function montaComodos(novoNivel) {
+    nivel = novoNivel;
+    const casa = casaDaTipologia(tipologia);
+    const comodos = PAVIMENTOS[casa]?.[nivel] ?? TIPOLOGIAS[tipologia].comodos;
+    lista.innerHTML = '';
+    pontos.innerHTML = '';
+    const hs = hotspots?.[tipologia] ?? {};
+    comodos.forEach(([id, nome], i) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button" data-comodo="${id}"><span class="planta__n">${String(i + 1).padStart(2, '0')}</span>${nome}<span class="planta__seta" aria-hidden="true">→</span></button>`;
+      lista.append(li);
+      const p = hs[id] ?? [0.5, 0.5];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ponto';
+      b.dataset.comodo = id;
+      b.style.left = `${p[0] * CORTE[0]}px`;
+      b.style.top = `${p[1] * CORTE[1]}px`;
+      b.setAttribute('aria-label', `Ver fotos: ${nome}`);
+      b.innerHTML = `<span class="ponto__alvo"><i></i></span><span class="ponto__rotulo">${nome}</span>`;
+      pontos.append(b);
+    });
   }
 
   function preenche(novoAndar) {
@@ -77,25 +102,7 @@ export function criaPlanta(raiz, { movel, onComodo }) {
     q('.planta__texto').textContent = tip.texto;
     listaUnidades(u);
 
-    lista.innerHTML = '';
-    pontos.innerHTML = '';
-    const hs = hotspots?.[tipologia] ?? {};
-    tip.comodos.forEach(([id, nome], i) => {
-      const li = document.createElement('li');
-      li.innerHTML = `<button type="button" data-comodo="${id}"><span class="planta__n">${String(i + 1).padStart(2, '0')}</span>${nome}<span class="planta__seta" aria-hidden="true">→</span></button>`;
-      lista.append(li);
-      const p = hs[id];
-      if (!p) return;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'ponto';
-      b.dataset.comodo = id;
-      b.style.left = `${p[0] * CORTE[0]}px`;
-      b.style.top = `${p[1] * CORTE[1]}px`;
-      b.setAttribute('aria-label', `Ver fotos: ${nome}`);
-      b.innerHTML = `<span class="ponto__alvo"><i></i></span><span class="ponto__rotulo">${nome}</span>`;
-      pontos.append(b);
-    });
+    montaComodos(nivelInicialDaTipologia(tipologia));
     ajusta();
     const src = `${tip.corte.img}-${largura()}.webp`;
     if (!corte.src.endsWith(src)) corte.src = src;
@@ -170,6 +177,8 @@ export function criaPlanta(raiz, { movel, onComodo }) {
     poeVinheta,
     carregaHotspots,
     preenche,
+    montaComodos,
+    get nivel() { return nivel; },
     ajusta,
     get t() { return t; },
     get tipologia() { return tipologia; },

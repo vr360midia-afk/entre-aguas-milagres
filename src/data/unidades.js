@@ -15,7 +15,7 @@ export const PREDIO = {
 };
 
 /** a tipologia de cada casa (uma chave de TIPOLOGIAS) */
-export const tipologiaDoAndar = (casa) => (casa === 1 ? 'tipo' : casa === 2 ? 'rooftop_lake' : 'cobertura');
+export const tipologiaDoAndar = (casa) => (casa === 1 ? 'tipo' : casa === 2 ? 'rooftop_lake' : casa === 3 ? 'cobertura' : 'rooftop_house');
 
 /** detalhes específicos de cada uma das 4 casas exibidas lado a lado */
 const CASAS = {
@@ -108,7 +108,89 @@ export const TIPOLOGIAS = {
       ['suite', 'Suíte térrea'],
     ],
   },
+  rooftop_house: {
+    nome: 'Beach House · Rooftop',
+    titulo: () => 'Beach House · Rooftop',
+    area: 367,
+    suites: 5,
+    vagas: 3,
+    resumo: '367 m² · piscina + rooftop de 63 m²',
+    preco: () => 'Sob consulta',
+    texto:
+      'Configuração máxima da Beach House com 367 m² totais e rooftop opcional de 63 m²: piscina elevada com borda de vidro, espaço gourmet completo, mesa de jantar, estar descoberto e vista para o mar da Praia do Patacho.',
+    numeros: [
+      ['367 m²', 'com rooftop de 63 m²'],
+      ['Até 5', 'suítes'],
+      ['3', 'vagas'],
+    ],
+    corte: { img: 'img/cobertura/corte', fundo: '#03080d' },
+    comodos: [
+      ['piscina', 'Piscina elevada 63 m²', 'img/cobertura/piscina'],
+      ['lounge', 'Lounge gourmet', 'img/cobertura/living'],
+      ['estar', 'Cozinha e jantar', 'img/cobertura/cozinha'],
+      ['vista', 'Terraço e vista mar', 'img/lazer/terraco'],
+    ],
+  },
 };
+
+/** cômodos reais de cada pavimento oficial (Térreo · 1º Pavimento · Rooftop · 3 Pavimentos) */
+export const PAVIMENTOS = {
+  beach_lake: {
+    terreo: [
+      ['living', 'Living e jantar', 'img/tipo/living'],
+      ['cozinha', 'Cozinha com ilha', 'img/tipo/cozinha'],
+      ['varanda', 'Varanda gourmet', 'img/tipo/varanda'],
+      ['piscina', 'Piscina e deck', 'img/tipo/piscina'],
+      ['suite', 'Suíte 01 (térrea)', 'img/tipo/suite'],
+    ],
+    pav1: [
+      ['suite_master', 'Suíte 04 Master (banheira)', 'img/tipo/suite'],
+      ['suite_03', 'Suíte 03 (varanda)', 'img/tipo/suite'],
+      ['suite_02', 'Suíte 02', 'img/tipo/suite'],
+      ['varanda_sup', 'Varanda conjugada', 'img/tipo/varanda'],
+    ],
+    rooftop: [
+      ['piscina', 'Piscina elevada (56 m²)', 'img/rooftop_lake/piscina'],
+      ['lounge', 'Lounge descoberto', 'img/rooftop_lake/lounge'],
+      ['estar', 'Estar íntimo e gourmet', 'img/rooftop_lake/estar'],
+      ['vista', 'Orla e lagoas', 'img/rooftop_lake/vista'],
+    ],
+    todos: [
+      ['terreo', 'Térreo · Social e piscina', 'img/tipo/living'],
+      ['pav1', '1º Pavimento · 3 suítes', 'img/tipo/suite'],
+      ['rooftop', 'Rooftop opcional · 56 m²', 'img/rooftop_lake/piscina'],
+    ],
+  },
+  beach_house: {
+    terreo: [
+      ['living', 'Sala ampliada', 'img/cobertura/living'],
+      ['cozinha', 'Cozinha e jantar', 'img/cobertura/cozinha'],
+      ['varanda', 'Varanda gourmet', 'img/cobertura/varanda'],
+      ['piscina', 'Piscina privativa', 'img/lazer/casa-praia'],
+      ['suite', 'Suítes térreas', 'img/cobertura/suite'],
+    ],
+    pav1: [
+      ['suite_master', 'Suíte Master', 'img/cobertura/suite'],
+      ['varanda_sup', 'Varanda Master', 'img/cobertura/varanda'],
+      ['suite_02', 'Suíte 02', 'img/cobertura/suite'],
+      ['suite_03', 'Suíte 03', 'img/cobertura/suite'],
+    ],
+    rooftop: [
+      ['piscina', 'Piscina elevada (63 m²)', 'img/cobertura/piscina'],
+      ['lounge', 'Lounge gourmet', 'img/cobertura/living'],
+      ['estar', 'Espaço gourmet e jantar', 'img/cobertura/cozinha'],
+      ['vista', 'Vista Praia do Patacho', 'img/lazer/terraco'],
+    ],
+    todos: [
+      ['terreo', 'Térreo · Sala ampliada e piscina', 'img/cobertura/living'],
+      ['pav1', '1º Pavimento · Suíte Master + 2 suítes', 'img/cobertura/suite'],
+      ['rooftop', 'Rooftop opcional · 63 m²', 'img/cobertura/piscina'],
+    ],
+  },
+};
+
+export const casaDaTipologia = (tip) => (tip === 'cobertura' || tip === 'rooftop_house' ? 'beach_house' : 'beach_lake');
+export const nivelInicialDaTipologia = (tip) => (tip === 'rooftop_lake' || tip === 'rooftop_house' ? 'rooftop' : 'terreo');
 
 // ---------- montagem (não precisa mexer daqui para baixo) ----------
 /** 10,8 → "R$ 10,8 mi"; 1,05 → "R$ 1,05 mi"; 0,85 → "R$ 850 mil"; um texto passa como está */

@@ -152,7 +152,7 @@ export function criaMaquete({ palco, canvas, movel }) {
   }
 
   function carregaPrancha(plantaId) {
-    return (cargaPrancha[plantaId] ||= constroiPrancha(plantaId, maxAniso).then(({ grupo: modelo, poses, textura }) => {
+    return (cargaPrancha[plantaId] ||= constroiPrancha(plantaId, maxAniso).then(({ grupo: modelo, poses, texturas }) => {
       const grupo = new Group();
       grupo.add(modelo);
       const { x: [x0, x1], z: [z0, z1], y: [y0] } = poses.caixa;
@@ -167,7 +167,7 @@ export function criaMaquete({ palco, canvas, movel }) {
       grupo.visible = false;
       raiz.add(grupo);
       renderer.compile(cena, camera);
-      if (textura) renderer.initTexture(textura);
+      for (const tex of texturas ?? []) renderer.initTexture(tex);
       return { grupo, poses };
     }));
   }
@@ -353,15 +353,19 @@ export function criaMaquete({ palco, canvas, movel }) {
       const fam = FAMILIA_PLANTA[tipologia] ?? FAMILIA_PLANTA.tipo;
       casaAtual = fam.casa;
       nivelAtual = fam.nivelInicial;
-      // pré-carrega os outros pavimentos da mesma casa em segundo plano para troca instantânea
-      for (const n of ['terreo', 'pav1', 'rooftop']) if (n !== nivelAtual) carregaPrancha(`${casaAtual}-${n}`).catch(() => {});
+      for (const n of ['terreo', 'pav1', 'rooftop', 'todos']) if (n !== nivelAtual) carregaPrancha(`${casaAtual}-${n}`).catch(() => {});
       return ativaPrancha(`${casaAtual}-${nivelAtual}`);
     },
-    /** troca entre 'terreo', 'pav1' e 'rooftop' da casa aberta mantendo o ângulo 360° atual */
-    async mudarNivel(nivel) {
+    /** troca entre 'terreo', 'pav1', 'rooftop' e 'todos' (3 pavimentos empilhados) ajustando suavemente o alvo/distância */
+    async mudarNivel(nivel, q) {
       if (nivel === nivelAtual && atual) return atual.poses;
       nivelAtual = nivel;
-      return ativaPrancha(`${casaAtual}-${nivel}`);
+      const poses = await ativaPrancha(`${casaAtual}-${nivel}`);
+      if (poseCorte && q) {
+        const novoCorte = { loc: poses.corte.loc, alvo: poses.corte.alvo, lente: poses.corte.lente, sx: poses.corte.sx, sy: poses.corte.sy, q };
+        poseCorte = novoCorte;
+      }
+      return poses;
     },
     get nivel() { return nivelAtual; },
     get poses() { return atual?.poses; },
