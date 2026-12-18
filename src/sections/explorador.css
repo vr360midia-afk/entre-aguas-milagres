@@ -386,8 +386,8 @@
   bottom: var(--margem);
   z-index: 4;
   align-items: center;
-  gap: 10px;
-  padding: 6px 8px 6px 14px;
+  gap: 8px;
+  padding: 5px 6px;
   background: var(--vidro);
   border: 1px solid var(--fio);
   border-radius: 999px;
@@ -395,7 +395,7 @@
   -webkit-backdrop-filter: blur(12px);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(241, 236, 227, 0.82);
   pointer-events: auto;
@@ -415,17 +415,51 @@
   cursor: grabbing;
 }
 
+.planta__niveis {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.planta__niveis button,
 .planta__orbita-reset {
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 999px;
-  border: 1px solid var(--fio);
-  background: rgba(241, 236, 227, 0.08);
-  color: var(--creme);
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(241, 236, 227, 0.78);
   font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  transition: background-color 0.25s, color 0.25s;
+  white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.planta__niveis button:hover {
+  color: var(--creme);
+  border-color: var(--fio);
+}
+
+.planta__niveis button[aria-pressed='true'] {
+  background: var(--creme);
+  color: var(--tinta);
+}
+
+.planta__orbita-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--fio);
+}
+
+.planta__orbita-dica {
+  padding-inline: 2px;
+  color: var(--luz);
+}
+
+.planta__orbita-reset {
+  border-color: var(--fio);
+  background: rgba(241, 236, 227, 0.08);
+  color: var(--creme);
 }
 
 .planta__orbita-reset:hover {

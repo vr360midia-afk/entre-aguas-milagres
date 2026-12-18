@@ -361,6 +361,7 @@ export function explorador({ lenis, reduzido }) {
   /** dissolve da imagem fixa para o canvas, com a câmera na pose do corte (o modelo chegou depois da transição) */
   async function assenta3d(dur = 0.5) {
     await maquete.usa(planta.tipologia);
+    marcaNivel(maquete.nivel);
     const pc = maquete.pose('corte', { ...planta.t });
     maquete.setPose(pc);
     maquete.assenta(pc);
@@ -575,6 +576,16 @@ export function explorador({ lenis, reduzido }) {
     },
     { passive: false },
   );
+  const botoesNivel = [...raiz.querySelectorAll('.planta__niveis button')];
+  const marcaNivel = (n) => botoesNivel.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.nivel === n)));
+  botoesNivel.forEach((b) =>
+    b.addEventListener('click', async () => {
+      if (!modo3d || !maquete || ocupado) return;
+      marcaNivel(b.dataset.nivel);
+      await maquete.mudarNivel(b.dataset.nivel);
+    }),
+  );
+
   raiz.querySelector('.planta__orbita-reset')?.addEventListener('click', () => {
     if (modo3d) maquete?.resetarVista?.();
     else resetaImg3d(true);
@@ -633,6 +644,7 @@ export function explorador({ lenis, reduzido }) {
     let A, B;
     if (usa3d) {
       await maquete.usa(tipologia);
+      marcaNivel(maquete.nivel);
       A = maquete.pose('frente', qFrente(alvo));
       B = maquete.pose('corte', { ...planta.t });
       maquete.setPose(A);

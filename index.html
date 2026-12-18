@@ -75,8 +75,14 @@
                   <div class="planta__pontos"></div>
                 </div>
               </div>
-              <div class="planta__orbita" aria-label="Controles da maquete">
-                <span>Arraste para inclinar · Scroll para aproximar</span>
+              <div class="planta__orbita" aria-label="Controles da maquete 3D">
+                <div class="planta__niveis" role="group" aria-label="Pavimentos">
+                  <button type="button" data-nivel="terreo" aria-pressed="true">Térreo</button>
+                  <button type="button" data-nivel="pav1" aria-pressed="false">1º Pav.</button>
+                  <button type="button" data-nivel="rooftop" aria-pressed="false">Rooftop</button>
+                </div>
+                <span class="planta__orbita-sep" aria-hidden="true"></span>
+                <span class="planta__orbita-dica">360°</span>
                 <button class="planta__orbita-reset" type="button" title="Centralizar vista">Centralizar</button>
               </div>
             </div>
