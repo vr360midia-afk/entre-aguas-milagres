@@ -6,6 +6,7 @@ import './sections/nav.css';
 import './sections/explorador.css';
 import './sections/sobre.css';
 import './sections/residencia.css';
+import './sections/implantacao.css';
 import './sections/lazer.css';
 import './sections/ficha.css';
 import './sections/contato.css';
@@ -17,6 +18,7 @@ import { smooth } from './motion/smooth.js';
 import { explorador as criaExplorador } from './motion/explorador/index.js';
 import { nav } from './motion/nav.js';
 import { revela } from './motion/revela.js';
+import { implantacao } from './motion/implantacao.js';
 import { contato } from './motion/contato.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,6 +32,7 @@ lenis.stop();
 
 const explorador = criaExplorador({ lenis, reduzido });
 nav({ lenis, explorador });
+implantacao({ lenis, explorador });
 contato();
 
 const fontes = Promise.all([

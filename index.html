@@ -25,6 +25,7 @@
           <a href="#sobre">Empreendimento</a>
           <a href="#apartamento">Beach Lake</a>
           <a href="#cobertura">Beach House</a>
+          <a href="#implantacao">Implantação</a>
         </nav>
         <a class="botao botao--creme nav__cta" href="#contato">Agendar visita</a>
       </div>
@@ -239,7 +240,48 @@
         </ul>
       </section>
 
-      <!-- 6 · Áreas comuns -->
+      <!-- 6 · Implantação geral interativa -->
+      <section class="implantacao" id="implantacao" data-filtro="tudo">
+        <div class="implantacao__miolo">
+          <header class="implantacao__topo">
+            <div class="implantacao__cabeca">
+              <p class="selo-secao" data-revela="y:20,dur:0.6">Implantação geral</p>
+              <h2 data-revela="y:40,dur:0.8">Da mata preservada <em>ao mar do Patacho.</em></h2>
+              <p class="implantacao__sub" data-revela="y:24,dur:0.7,atraso:0.1">Clique nos setores residenciais para abrir a planta 3D 360° ou toque em qualquer ponto numerado de 1 a 13 para ver as fotos reais do local.</p>
+            </div>
+            <div class="implantacao__filtros" role="group" aria-label="Filtrar camadas da implantação" data-revela="y:20,dur:0.6,atraso:0.15">
+              <button type="button" data-filtro="tudo" aria-pressed="true">Tudo</button>
+              <button type="button" data-filtro="unidades" aria-pressed="false">Unidades</button>
+              <button type="button" data-filtro="lazer" aria-pressed="false">Lazer (1–13)</button>
+            </div>
+          </header>
+
+          <div class="implantacao__moldura" data-revela="y:40,dur:0.8,atraso:0.1">
+            <div class="implantacao__scroll">
+              <div class="implantacao__mapa">
+                <img class="implantacao__img" src="img/implantacao/planta-geral.webp" alt="Planta de implantação geral do Entre Águas Milagres mostrando as unidades Beach House e Beach Lake ao redor das lagoas balneáveis até o Beach Club na Praia do Patacho" width="1499" height="360" loading="lazy" draggable="false" />
+                <svg class="implantacao__zonas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="implantacao__camada"></div>
+              </div>
+            </div>
+            <div class="implantacao__orientacao">
+              <span>← <b>Oeste</b> · Mata preservada, Ecotrilha &amp; Beach House</span>
+              <span class="implantacao__arraste">Deslize para explorar →</span>
+              <span><b>Leste</b> · Beach Club &amp; Praia do Patacho →</span>
+            </div>
+          </div>
+
+          <div class="implantacao__unidades" aria-label="Setores residenciais"></div>
+
+          <div class="implantacao__legenda-cab">
+            <p class="selo-secao">Áreas comuns, lazer e infraestrutura</p>
+            <span>Clique em um número para abrir as fotos do local</span>
+          </div>
+          <ol class="implantacao__legenda" aria-label="Pontos numerados da implantação"></ol>
+        </div>
+      </section>
+
+      <!-- 7 · Áreas comuns -->
       <section class="lazer" id="lazer">
         <header class="lazer__topo" data-revela="y:30,dur:0.7">
           <h2>Para quem mora</h2>
@@ -325,6 +367,7 @@
           <div>
             <p class="selo-secao">Empreendimento</p>
             <a href="#predio">A arquitetura</a>
+            <a href="#implantacao">Implantação</a>
             <a href="#lazer">Beach Club e lazer</a>
             <a href="#ficha">Ficha técnica</a>
           </div>
@@ -342,6 +385,34 @@
       </div>
       <p class="rodape__nome" aria-hidden="true">Entre Águas</p>
     </footer>
+
+    <div class="impl-modal" id="impl-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="impl-modal-titulo">
+      <div class="impl-modal__caixa">
+        <div class="impl-modal__palco">
+          <div class="impl-modal__fotos"></div>
+          <div class="impl-modal__barra">
+            <p class="impl-modal__legenda"></p>
+            <div class="impl-modal__nav">
+              <button type="button" data-impl-nav="-1" aria-label="Foto anterior">←</button>
+              <span class="impl-modal__cont">1 / 1</span>
+              <button type="button" data-impl-nav="1" aria-label="Próxima foto">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="impl-modal__info">
+          <div class="impl-modal__topo">
+            <p class="impl-modal__selo"></p>
+            <button class="impl-modal__fechar" type="button" aria-label="Fechar galeria">✕</button>
+          </div>
+          <h3 class="impl-modal__titulo" id="impl-modal-titulo" tabindex="-1"></h3>
+          <p class="impl-modal__desc"></p>
+          <div class="impl-modal__minis" aria-label="Selecionar foto"></div>
+          <div class="impl-modal__acoes">
+            <button class="botao botao--creme impl-modal__3d" type="button" hidden>Explorar planta 3D 360° →</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
