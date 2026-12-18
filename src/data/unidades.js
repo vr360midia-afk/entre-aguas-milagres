@@ -8,9 +8,9 @@ export const PREDIO = {
   ultimo: 4,
   // a casa de exemplo: os botões de explorar abrem nela, e a página se prepara por ela
   exemplo: 1,
-  // sem voo vertical de cobertura; maquetes 3D interativas 360° em Three.js
+  // sem voo vertical de cobertura; usa as maquetes cortadas fotorrealistas (troque para true ao adicionar .glb do Blender)
   voo: null,
-  tem3d: true,
+  tem3d: false,
   regua: [1, 4],
 };
 

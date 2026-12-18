@@ -401,8 +401,18 @@
   pointer-events: auto;
 }
 
-.planta[data-modo='3d'] .planta__orbita {
+.planta[data-modo='3d'] .planta__orbita,
+.planta[data-modo='imagem'] .planta__orbita {
   display: inline-flex;
+}
+
+.planta[data-modo='imagem'] .planta__vista {
+  cursor: grab;
+  touch-action: none;
+}
+
+.planta[data-modo='imagem'] .planta__vista.arrastando {
+  cursor: grabbing;
 }
 
 .planta__orbita-reset {

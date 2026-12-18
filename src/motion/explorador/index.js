@@ -521,7 +521,67 @@ export function explorador({ lenis, reduzido }) {
   }
   // no celular a vista do corte é uma faixa com overflow escondido: inclinado, o corte fica sobre o andar, fora dela
   const vista = raiz.querySelector('.planta__vista');
+  // inclinação 3D tátil e zoom suave na maquete fotorrealista (quando sem .glb do Blender)
+  const img3d = { rx: 0, ry: 0, s: 1 };
+  let arrImg = null;
+  function aplicaImg3d() {
+    if (modo3d || estado !== 'planta' || ocupado) return;
+    const { fx, fy } = planta.focoTela();
+    gsap.set(planta.zoom, {
+      transformOrigin: `${fx}px ${fy}px`,
+      transformPerspective: 1100,
+      rotationX: img3d.rx,
+      rotationY: img3d.ry,
+      scale: img3d.s,
+    });
+  }
+  function resetaImg3d(anima = true) {
+    gsap.killTweensOf(img3d);
+    if (!anima) {
+      Object.assign(img3d, { rx: 0, ry: 0, s: 1 });
+      gsap.set(planta.zoom, { clearProps: 'rotationX,rotationY,transformPerspective', scale: 1, x: 0, y: 0, transformOrigin: '0 0' });
+      return;
+    }
+    gsap.to(img3d, { rx: 0, ry: 0, s: 1, duration: 0.7, ease: 'power3.out', onUpdate: aplicaImg3d });
+  }
+  vista.addEventListener('pointerdown', (e) => {
+    if (modo3d || estado !== 'planta' || ocupado || e.target.closest('.ponto') || e.target.closest('.planta__orbita-reset')) return;
+    arrImg = { x: e.clientX, y: e.clientY, rx: img3d.rx, ry: img3d.ry };
+    vista.setPointerCapture?.(e.pointerId);
+    vista.classList.add('arrastando');
+    gsap.killTweensOf(img3d);
+  });
+  vista.addEventListener('pointermove', (e) => {
+    if (!arrImg || modo3d || estado !== 'planta' || ocupado) return;
+    img3d.ry = clamp(arrImg.ry + (e.clientX - arrImg.x) * 0.08, -18, 18);
+    img3d.rx = clamp(arrImg.rx - (e.clientY - arrImg.y) * 0.07, -14, 14);
+    aplicaImg3d();
+  });
+  const fimArrImg = () => {
+    if (!arrImg) return;
+    arrImg = null;
+    vista.classList.remove('arrastando');
+  };
+  vista.addEventListener('pointerup', fimArrImg);
+  vista.addEventListener('pointercancel', fimArrImg);
+  vista.addEventListener(
+    'wheel',
+    (e) => {
+      if (modo3d || estado !== 'planta' || ocupado) return;
+      e.preventDefault();
+      gsap.killTweensOf(img3d, 's');
+      img3d.s = clamp(img3d.s * Math.exp(-e.deltaY * 0.001), 0.9, 1.85);
+      aplicaImg3d();
+    },
+    { passive: false },
+  );
+  raiz.querySelector('.planta__orbita-reset')?.addEventListener('click', () => {
+    if (modo3d) maquete?.resetarVista?.();
+    else resetaImg3d(true);
+  });
+
   function preparaInclinacao(origem) {
+    resetaImg3d(false);
     vista.style.overflow = 'visible';
     gsap.set(planta.zoom, { transformOrigin: origem, transformPerspective: Math.max(W(), H()) * 0.85 });
   }
@@ -579,6 +639,7 @@ export function explorador({ lenis, reduzido }) {
       modoMaquete(true);
       gsap.set(canvas3d, { autoAlpha: 1 });
     } else {
+      modoMaquete(false);
       preparaInclinacao(ci.origem);
       gsap.set(planta.zoom, ci.inclinado);
     }
@@ -683,6 +744,7 @@ export function explorador({ lenis, reduzido }) {
 
   async function irGaleria(comodo) {
     if (ocupado || estado !== 'planta') return;
+    if (!modo3d) resetaImg3d(false);
     ocupado = true;
     galeria.monta(planta.tipologia, planta.andar);
     await galeria.abre(comodo);
